@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Earthquake Realtime Map</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <h1>Мониторинг землетрясений</h1>
+        <p id="status">Статус: подключение...</p>
+        <div class="controls">
+          <label>
+            Период от: <strong id="startDateValue">...</strong>
+            <input id="daysBack" type="range" min="0" max="30" step="1" value="30" />
+            <small id="daysBackValue">30 дней назад</small>
+          </label>
+          <button id="reloadBtn">Обновить выборку</button>
+          <button id="syncBtn">Принудительная синхронизация</button>
+        </div>
+        <div class="legend">
+          <span><i class="dot weak"></i> M &lt; 3</span>
+          <span><i class="dot mid"></i> 3 ≤ M &lt; 5</span>
+          <span><i class="dot strong"></i> M ≥ 5</span>
+        </div>
+        <ul id="events"></ul>
+      </section>
+      <section id="map"></section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
